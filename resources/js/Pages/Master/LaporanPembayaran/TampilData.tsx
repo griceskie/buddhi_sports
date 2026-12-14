@@ -123,7 +123,7 @@ export default function TampilData({
               : null;
 
     const ubahPeriode = (p: Period) =>
-        router.get('/tampillaporanpembayaran', { periode: `${p.tahun}-${String(p.bulan).padStart(2, '0')}` }, { preserveScroll: true, preserveState: true, replace: true });
+        router.get('/tampillaporanpembayaran', { periode: `${p.tahun}-${String(p.bulan).padStart(2, '0')}` }, { preserveScroll: true, preserveState: false, replace: true });
 
     return (
         <AdminSidebarLayout
@@ -137,7 +137,7 @@ export default function TampilData({
                             </Badge>
                             {terlambat && (
                                 <span className="ml-1.5 inline-flex h-[22px] items-center rounded-full border border-accessible-red/40 px-2 align-[3px] text-xs font-medium text-accessible-red">
-                                    Terlambat {tinjauan.hariTerlambat} hari
+                                    {`Terlambat ${tinjauan.hariTerlambat} hari`}
                                 </span>
                             )}
                         </>
@@ -310,7 +310,7 @@ function FormLaporan({
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
         post(row ? '/updatelaporanpembayaran' : '/insertlaporanpembayaran', {
-            preserveState: true,
+            preserveState: false,
             preserveScroll: true,
             onSuccess: onDone,
         });
